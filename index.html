@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Happy Birthday Riddhi</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+font-family:'Quicksand',sans-serif;
+overflow:hidden;
+background:#120018;
+}
+
+/* Pages */
+
+.page{
+width:100%;
+height:100vh;
+display:none;
+justify-content:center;
+align-items:center;
+position:absolute;
+top:0;
+left:0;
+overflow:hidden;
+padding:20px;
+}
+
+.active{
+display:flex;
+}
+
+/* Background */
+
+.bg{
+background:
+linear-gradient(rgba(20,0,35,0.65), rgba(20,0,35,0.78)),
+url('1000111607.jpg');
+
+background-size:cover;
+background-position:center;
+}
+
+.card-bg{
+background:
+linear-gradient(135deg,#240046,#5a189a,#ff4d9d);
+}
+
+/* Floating Animation */
+
+@keyframes float{
+0%,100%{
+transform:translateY(0px);
+}
+50%{
+transform:translateY(-15px);
+}
+}
+
+/* Glow */
+
+@keyframes glow{
+0%,100%{
+text-shadow:
+0 0 15px rgba(255,102,196,0.5);
+}
+
+50%{
+text-shadow:
+0 0 30px rgba(255,153,221,0.8);
+}
+}
+
+/* Fade */
+
+@keyframes fadeUp{
+from{
+opacity:0;
+transform:translateY(40px);
+}
+
+to{
+opacity:1;
+transform:translateY(0px);
+}
+}
+
+/* Confetti */
+
+@keyframes confetti{
+0%{
+transform:translateY(-100vh) rotate(0deg);
+opacity:1;
+}
+
+100%{
+transform:translateY(100vh) rotate(720deg);
+opacity:0;
+}
+}
+
+/* Card Animation */
+
+@keyframes cardOpen{
+from{
+opacity:0;
+transform:translateY(30px) scale(0.95);
+}
+
+to{
+opacity:1;
+transform:translateY(0px) scale(1);
+}
+}
+
+/* Shine */
+
+@keyframes shine{
+0%{
+transform:translateX(-120%);
+}
+
+100%{
+transform:translateX(220%);
+}
+}
+
+/* Classes */
+
+.float{
+animation:float 3s ease-in-out infinite;
+}
+
+.glow{
+animation:glow 2.5s ease-in-out infinite;
+}
+
+.fade1{
+animation:fadeUp 1s ease forwards;
+}
+
+.fade2{
+animation:fadeUp 1s ease 0.3s forwards;
+opacity:0;
+}
+
+.fade3{
+animation:fadeUp 1s ease 0.6s forwards;
+opacity:0;
+}
+
+.card-animate{
+animation:cardOpen 0.9s ease;
+}
+
+/* Button */
+
+.btn{
+padding:15px 35px;
+border:none;
+border-radius:50px;
+
+background:
+linear-gradient(45deg,#ff4d9d,#7b2cbf);
+
+color:white;
+font-size:18px;
+font-weight:bold;
+
+cursor:pointer;
+
+box-shadow:
+0 0 20px rgba(255,77,157,0.35);
+
+transition:0.3s;
+}
+
+.btn:hover{
+transform:scale(1.06);
+box-shadow:
+0 0 30px rgba(255,77,157,0.6);
+}
+
+/* Hero Photo */
+
+.photo-frame{
+width:290px;
+height:420px;
+
+border-radius:32px;
+
+padding:8px;
+
+background:
+linear-gradient(
+135deg,
+rgba(255,255,255,0.9),
+rgba(255,102,196,0.8),
+rgba(199,125,255,0.8));
+
+position:relative;
+
+overflow:hidden;
+
+box-shadow:
+0 0 20px rgba(255,105,180,0.35),
+0 0 40px rgba(199,125,255,0.2);
+
+transform:rotate(-2deg);
+
+transition:0.4s;
+}
+
+.photo-frame:hover{
+transform:rotate(0deg) scale(1.03);
+}
+
+.photo-frame::before{
+
+content:'';
+
+position:absolute;
+top:0;
+left:0;
+
+width:40%;
+height:100%;
+
+background:
+linear-gradient(
+to right,
+transparent,
+rgba(255,255,255,0.5),
+transparent);
+
+transform:translateX(-120%);
+
+animation:shine 4s infinite;
+}
+
+.photo-frame img{
+width:100%;
+height:100%;
+
+object-fit:cover;
+
+border-radius:26px;
+}
+
+/* Glass Card */
+
+.glass-card{
+
+background:
+rgba(255,255,255,0.08);
+
+backdrop-filter:blur(12px);
+
+border:
+1px solid rgba(255,255,255,0.15);
+
+border-radius:30px;
+
+padding:30px;
+
+box-shadow:
+0 0 40px rgba(255,255,255,0.08);
+}
+
+/* Gallery */
+
+.gallery{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:15px;
+margin-top:20px;
+}
+
+.gallery img{
+
+width:100%;
+height:240px;
+
+object-fit:cover;
+
+border-radius:20px;
+
+border:
+3px solid rgba(255,255,255,0.18);
+
+transition:0.4s;
+
+box-shadow:
+0 0 15px rgba(255,255,255,0.08);
+}
+
+.gallery img:hover{
+
+transform:
+translateY(-6px)
+scale(1.03);
+
+box-shadow:
+0 12px 25px rgba(255,105,180,0.3);
+}
+
+/* Confetti */
+
+.confetti{
+position:absolute;
+width:12px;
+height:12px;
+border-radius:50%;
+animation:confetti linear forwards;
+}
+
+/* Responsive */
+
+@media(max-width:768px){
+
+.page{
+flex-direction:column;
+overflow:auto;
+padding:25px;
+}
+
+.photo-frame{
+width:230px;
+height:330px;
+margin-top:20px;
+}
+
+.gallery img{
+height:170px;
+}
+
+h1{
+font-size:58px !important;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+
+<div id="page1" class="page active bg">
+
+<!-- Left Side -->
+
+<div style="
+text-align:center;
+color:white;
+z-index:2;
+max-width:520px;
+">
+
+<div class="float"
+style="font-size:70px;">
+🎂
+</div>
+
+<p class="fade1"
+style="
+letter-spacing:5px;
+font-size:18px;
+color:#ffd6f6;
+">
+IT'S A SPECIAL DAY
+</p>
+
+<h1 class="glow fade2"
+style="
+font-family:'Pacifico',cursive;
+font-size:90px;
+margin-top:10px;
+">
+Riddhi
+</h1>
+
+<p class="fade2"
+style="
+font-size:34px;
+color:#ffd6f6;
+margin-top:10px;
+">
+Happy Birthday ✨
+</p>
+
+<p class="fade3"
+style="
+margin-top:20px;
+font-size:18px;
+color:#ffe9f7;
+line-height:1.8;
+padding:0 15px;
+">
+
+Wishing you endless smiles,
+happiness, love and beautiful
+memories today and always 💖
+
+</p>
+
+<button
+class="btn fade3"
+onclick="openPage2()"
+style="margin-top:35px;">
+
+🎁 Open Birthday Card
+
+</button>
+
+</div>
+
+<!-- Right Side Image -->
+
+<div class="photo-frame fade3">
+
+<img src="1000111607.jpg">
+
+</div>
+
+<!-- Floating Emojis -->
+
+<div class="float"
+style="
+position:absolute;
+top:8%;
+left:5%;
+font-size:50px;
+">
+🎈
+</div>
+
+<div class="float"
+style="
+position:absolute;
+bottom:10%;
+right:10%;
+font-size:50px;
+animation-delay:1s;
+">
+💖
+</div>
+
+<div class="float"
+style="
+position:absolute;
+top:15%;
+right:8%;
+font-size:45px;
+animation-delay:2s;
+">
+✨
+</div>
+
+</div>
+
+<!-- PAGE 2 -->
+
+<div id="page2" class="page card-bg">
+
+<div id="confetti-container"></div>
+
+<!-- Floating Emojis -->
+
+<div class="float"
+style="
+position:absolute;
+top:10%;
+left:6%;
+font-size:40px;
+">
+💖
+</div>
+
+<div class="float"
+style="
+position:absolute;
+bottom:10%;
+right:8%;
+font-size:45px;
+animation-delay:1s;
+">
+✨
+</div>
+
+<div class="float"
+style="
+top:18%;
+right:12%;
+position:absolute;
+font-size:35px;
+animation-delay:2s;
+">
+🎀
+</div>
+
+<!-- Main Card -->
+
+<div class="glass-card card-animate"
+
+style="
+width:90%;
+max-width:1100px;
+
+color:white;
+
+display:flex;
+gap:30px;
+
+align-items:center;
+justify-content:center;
+
+flex-wrap:wrap;
+">
+
+<!-- Text -->
+
+<div
+style="
+flex:1;
+min-width:280px;
+text-align:center;
+">
+
+<h2
+style="
+font-family:'Pacifico',cursive;
+font-size:65px;
+color:#ffd6f6;
+">
+
+Riddhi ❤️
+
+</h2>
+
+<p
+style="
+margin-top:20px;
+font-size:22px;
+line-height:1.9;
+color:#fff0fa;
+">
+
+May your smile always shine beautifully ✨
+
+<br><br>
+
+May every dream of yours come true and may your life always stay filled with happiness, love and magical moments 💖
+
+</p>
+
+<div
+style="
+font-size:40px;
+margin-top:25px;
+">
+🎂 🎁 💖 ✨ 🎈
+</div>
+
+<button
+class="btn"
+onclick="backPage()"
+style="margin-top:30px;">
+
+⬅ Back
+
+</button>
+
+</div>
+
+<!-- Gallery -->
+
+<div
+style="
+flex:1;
+min-width:300px;
+">
+
+<div class="gallery">
+
+<img src="1000111607.jpg">
+
+<img src="1000147638.jpg">
+
+<img src="1000147637.jpg">
+
+<img src="photo4.jpg">
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+/* Open Page */
+
+function openPage2(){
+
+document
+.getElementById('page1')
+.classList.remove('active');
+
+document
+.getElementById('page2')
+.classList.add('active');
+
+launchConfetti();
+
+}
+
+/* Back */
+
+function backPage(){
+
+document
+.getElementById('page2')
+.classList.remove('active');
+
+document
+.getElementById('page1')
+.classList.add('active');
+
+}
+
+/* Confetti */
+
+function launchConfetti(){
+
+const container =
+document.getElementById('confetti-container');
+
+container.innerHTML='';
+
+const colors=[
+'#ff4d9d',
+'#ffffff',
+'#ffd60a',
+'#c77dff',
+'#80ffdb'
+];
+
+for(let i=0;i<70;i++){
+
+const conf =
+document.createElement('div');
+
+conf.classList.add('confetti');
+
+conf.style.left =
+Math.random()*100+'%';
+
+conf.style.background =
+colors[Math.floor(Math.random()*colors.length)];
+
+conf.style.animationDuration =
+(2+Math.random()*3)+'s';
+
+conf.style.animationDelay =
+Math.random()*2+'s';
+
+container.appendChild(conf);
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
